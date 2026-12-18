@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارت پستال تولد مادر</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #d4af6a;
+    --gold-light: #f3e0b5;
+    --gold-deep: #a87e3c;
+    --rose: #c96b7a;
+    --cream: #fdf8ef;
+    --ink: #4a3b2f;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at 20% 15%, #3a2a45 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 85%, #4a2a38 0%, transparent 55%),
+      linear-gradient(160deg, #1c1424 0%, #241a2e 40%, #1a121e 100%);
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+  }
+
+  /* ===== درخشش پس‌زمینه ===== */
+  .bg-glow {
+    position: fixed; border-radius: 50%;
+    filter: blur(90px); pointer-events: none; z-index: 1;
+  }
+  .bg-glow.g1 {
+    width: 420px; height: 420px;
+    background: rgba(212, 175, 106, 0.16);
+    top: -120px; right: -100px;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .bg-glow.g2 {
+    width: 380px; height: 380px;
+    background: rgba(201, 107, 122, 0.14);
+    bottom: -140px; left: -90px;
+    animation: drift 18s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, 30px) scale(1.15); }
+  }
+
+  /* ===== ستاره‌های ریز ===== */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+  .star {
+    position: absolute; background: var(--gold-light);
+    border-radius: 50%; opacity: 0;
+    animation: starTwinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50%      { opacity: 0.9; transform: scale(1.2); }
+  }
+
+  /* ===== کارت پستال ===== */
+  .postcard {
+    position: relative;
+    width: min(90vw, 470px);
+    background: linear-gradient(155deg, #fffdf8 0%, #fdf6e7 55%, #f9ecd6 100%);
+    border-radius: 4px 4px 18px 18px;
+    padding: 46px 34px 38px;
+    text-align: center;
+    z-index: 5;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.65),
+      0 10px 30px rgba(0, 0, 0, 0.35),
+      inset 0 0 60px rgba(212, 175, 106, 0.12);
+    animation: cardIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(50px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .postcard::before {
+    content: ''; position: absolute; inset: 12px;
+    border: 1px solid rgba(212, 175, 106, 0.55);
+    border-radius: 10px; pointer-events: none;
+  }
+  .postcard::after {
+    content: ''; position: absolute; inset: 18px;
+    border: 1px solid rgba(212, 175, 106, 0.28);
+    border-radius: 6px; pointer-events: none;
+  }
+
+  /* ===== ریسه پرچم ===== */
+  .bunting {
+    position: absolute; top: 0; left: 0; right: 0; height: 40px;
+    display: flex; justify-content: center; gap: 6px;
+    z-index: 6; padding-top: 2px;
+  }
+  .bunting .flag {
+    width: 0; height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 17px solid var(--c);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+    transform-origin: top center;
+    animation: flagSwing 3s ease-in-out infinite alternate;
+  }
+  .bunting .flag:nth-child(odd) { animation-delay: 0.35s; }
+  @keyframes flagSwing {
+    from { transform: rotate(-5deg); }
+    to   { transform: rotate(5deg); }
+  }
+
+  /* ===== قاب عکس ===== */
+  .photo-wrap {
+    position: relative;
+    width: 172px; height: 172px;
+    margin: 4px auto 22px;
+    animation: slideSpin 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+  @keyframes slideSpin {
+    0% { transform: translateX(430px) rotate(0deg) scale(0.5); opacity: 0; }
+    38% { transform: translateX(190px) rotate(360deg) scale(0.72); opacity: 0.8; }
+    100% { transform: translateX(0) rotate(720deg) scale(1); opacity: 1; }
+  }
+  .photo-ring {
+    position: absolute; inset: -10px; border-radius: 50%;
+    background: conic-gradient(from 0deg,
+      #b98a3f, #f3e0b5, #d4af6a, #8f6a2c, #f3e0b5, #b98a3f);
+    box-shadow:
+      0 12px 34px rgba(140, 100, 40, 0.45),
+      0 0 0 4px #fffdf8,
+      0 0 0 5px rgba(212,175,106,0.5);
+    animation: ringSpin 9s linear infinite;
+  }
+  @keyframes ringSpin { to { transform: rotate(360deg); } }
+  .photo-halo {
+    position: absolute; inset: -22px; border-radius: 50%;
+    border: 1px solid transparent;
+    border-top-color: rgba(243, 224, 181, 0.9);
+    border-right-color: rgba(212, 175, 106, 0.4);
+    animation: haloSpin 6s linear infinite reverse;
+    pointer-events: none;
+  }
+  @keyframes haloSpin { to { transform: rotate(360deg); } }
+  .photo-wrap img {
+    position: relative; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%; display: block;
+    border: 4px solid #fffdf8; z-index: 2;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.15);
+  }
+
+  /* ===== تاج ===== */
+  .crown {
+    position: absolute; top: -26px; left: 50%;
+    transform: translateX(-50%); font-size: 1.7rem; z-index: 3;
+    filter: drop-shadow(0 3px 5px rgba(160, 120, 40, 0.5));
+    animation: crownFloat 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes crownFloat {
+    from { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+    to   { transform: translateX(-50%) translateY(-6px) rotate(3deg); }
+  }
+
+  /* ===== کیک و شمع ===== */
+  .cake-wrap {
+    position: absolute; bottom: -6px; left: 50%;
+    transform: translateX(-50%); z-index: 4;
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none;
+  }
+  .flame {
+    width: 6px; height: 12px;
+    background: radial-gradient(ellipse at 50% 70%, #fff3b0 0%, #ffb347 55%, #ff7a1a 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: drop-shadow(0 0 5px rgba(255, 170, 60, 0.9));
+    animation: flameFlicker 0.7s ease-in-out infinite alternate;
+    margin-bottom: 1px;
+  }
+  @keyframes flameFlicker {
+    from { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+    to   { transform: scale(1.15) rotate(2deg); opacity: 1; }
+  }
+  .candle {
+    width: 4px; height: 11px;
+    background: linear-gradient(to bottom, #f7ecd4, #e0c99a);
+    border-radius: 1px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .cake {
+    width: 34px; height: 16px;
+    background: linear-gradient(to bottom, #f7e7d3 0%, #e8c9a8 45%, #d4af6a 100%);
+    border-radius: 4px 4px 5px 5px;
+    box-shadow: 0 3px 6px rgba(120, 80, 30, 0.35);
+    position: relative; margin-top: 1px;
+  }
+  .cake::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(to bottom, #fffdf8, #f3e0b5);
+    border-radius: 4px 4px 50% 50% / 4px 4px 8px 8px;
+  }
+
+  /* ===== فانوس ===== */
+  .lantern {
+    position: fixed; bottom: -60px;
+    width: 26px; height: 36px; z-index: 8;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, #fff3b0 0%, #f3b24a 60%, #c97a2c 100%);
+    border-radius: 45% 45% 40% 40% / 30% 30% 55% 55%;
+    box-shadow:
+      0 0 18px rgba(255, 180, 70, 0.7),
+      0 0 40px rgba(255, 150, 50, 0.4);
+    opacity: 0;
+    animation: lanternRise linear forwards;
+  }
+  @keyframes lanternRise {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { transform: translateY(-110vh) translateX(20px) rotate(6deg); opacity: 0; }
+  }
+
+  /* ===== تایپوگرافی ===== */
+  .eyebrow {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 0.82rem;
+    letter-spacing: 3px; color: var(--gold-deep);
+    margin-bottom: 8px;
+    animation: fadeUp 1s ease 1.5s both;
+  }
+  h1 {
+    font-family: 'Playfair Display', 'Vazirmatn', serif;
+    font-weight: 700; font-size: 1.9rem;
+    color: var(--rose); letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    animation: fadeUp 1s ease 1.7s both;
+  }
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; margin: 14px auto 16px; width: 78%;
+    animation: fadeUp 1s ease 1.85s both;
+  }
+  .divider .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .divider .gem { color: var(--gold); font-size: 0.85rem; }
+  .quote {
+    position: relative; font-size: 0.97rem;
+    line-height: 2.05; color: var(--ink);
+    font-weight: 400; padding: 4px 12px;
+    animation: fadeUp 1s ease 2.05s both;
+  }
+  .quote strong { color: var(--rose); font-weight: 600; }
+  .quote .qmark {
+    position: absolute; font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; color: rgba(212, 175, 106, 0.55); line-height: 1;
+  }
+  .quote .qmark.open { top: -6px; right: -2px; }
+  .quote .qmark.close { bottom: -22px; left: -2px; }
+  .signature {
+    margin-top: 22px; font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 0.85rem;
+    color: var(--gold-deep); letter-spacing: 1px;
+    animation: fadeUp 1s ease 2.25s both;
+  }
+  .heart {
+    display: inline-block; color: var(--rose); font-size: 1rem;
+    animation: beat 1.4s ease-in-out infinite;
+  }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .flourish {
+    position: absolute; color: var(--gold); opacity: 0.75;
+    pointer-events: none; font-size: 1.3rem;
+  }
+  .flourish.tl { top: 24px; left: 24px; transform: rotate(-20deg); }
+  .flourish.tr { top: 24px; right: 24px; transform: rotate(20deg); }
+  .flourish.bl { bottom: 22px; left: 24px; transform: rotate(15deg); }
+  .flourish.br { bottom: 22px; right: 24px; transform: rotate(-15deg); }
+
+  /* ===== کاغذهای رنگی ===== */
+  .confetti-container {
+    position: fixed; inset: 0; pointer-events: none;
+    overflow: hidden; z-index: 10;
+  }
+  .confetti {
+    position: absolute; top: -30px; opacity: 0;
+    animation: fallDown linear forwards; border-radius: 1px;
+  }
+  .confetti.ribbon { border-radius: 3px; }
+  .confetti.oval { border-radius: 50%; }
+  @keyframes fallDown {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateY(50vh) rotate(360deg) translateX(28px); }
+    90% { opacity: 1; }
+    100% { transform: translateY(108vh) rotate(720deg) translateX(-22px); opacity: 0; }
+  }
+
+  /* ===== ذرات درخشان ===== */
+  .sparkle {
+    position: fixed; width: 5px; height: 5px;
+    background: radial-gradient(circle, #fff6d8, var(--gold));
+    border-radius: 50%; pointer-events: none; z-index: 9;
+    animation: sparkleUp linear forwards;
+    box-shadow: 0 0 8px rgba(243, 224, 181, 0.9);
+  }
+  @keyframes sparkleUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-70vh) scale(0.2); opacity: 0; }
+  }
+
+  /* ===== باران قلب ===== */
+  .heart-rain {
+    position: fixed; top: -30px; font-size: 18px;
+    color: #e0457b; z-index: 9; pointer-events: none; opacity: 0;
+    animation: heartFall linear forwards;
+    filter: drop-shadow(0 0 6px rgba(224, 69, 123, 0.7));
+  }
+  @keyframes heartFall {
+    0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+    12% { opacity: 1; transform: scale(1); }
+    85% { opacity: 1; }
+    100% { transform: translateY(108vh) rotate(40deg) scale(1); opacity: 0; }
+  }
+
+  /* ===== پروانه‌ها ===== */
+  .butterfly {
+    position: fixed; font-size: 20px; z-index: 9;
+    pointer-events: none; opacity: 0;
+    animation: butterflyFly linear forwards;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+  }
+  @keyframes butterflyFly {
+    0% { transform: translate(0, 0) rotate(0deg) scale(0.7); opacity: 0; }
+    10% { opacity: 1; }
+    25% { transform: translate(20px, -25px) rotate(12deg) scale(1); }
+    50% { transform: translate(-15px, -60px) rotate(-10deg) scale(1); }
+    75% { transform: translate(25px, -95px) rotate(15deg) scale(1); }
+    90% { opacity: 1; }
+    100% { transform: translate(-10px, -140px) rotate(-8deg) scale(0.9); opacity: 0; }
+  }
+
+  /* ===== دکمه موسیقی ===== */
+  .music-btn {
+    position: fixed; bottom: 22px; left: 22px;
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid rgba(243, 224, 181, 0.6);
+    background: linear-gradient(145deg, rgba(60, 42, 68, 0.95), rgba(40, 26, 48, 0.95));
+    color: var(--gold-light); font-size: 1.25rem; cursor: pointer;
+    z-index: 20; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(212, 175, 106, 0.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: btnPop 1s cubic-bezier(0.16, 1, 0.3, 1) 2.6s both;
+  }
+  .music-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(212, 175, 106, 0.15);
+  }
+  .music-btn:active { transform: scale(0.95); }
+  .music-btn.playing { animation: pulseRing 1.6s ease-in-out infinite; }
+  @keyframes pulseRing {
+    0%, 100% { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(212, 175, 106, 0.5); }
+    50% { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 0 10px rgba(212, 175, 106, 0); }
+  }
+  @keyframes btnPop {
+    from { opacity: 0; transform: scale(0.4); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .music-bars {
+    position: fixed; bottom: 34px; left: 82px;
+    display: flex; align-items: flex-end; gap: 3px; height: 20px;
+    z-index: 20; opacity: 0; transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .music-bars.active { opacity: 1; }
+  .music-bars span {
+    width: 3px;
+    background: linear-gradient(to top, var(--gold-deep), var(--gold-light));
+    border-radius: 2px; height: 6px;
+    animation: barDance 0.9s ease-in-out infinite alternate;
+  }
+  .music-bars span:nth-child(2) { animation-delay: 0.15s; }
+  .music-bars span:nth-child(3) { animation-delay: 0.3s; }
+  .music-bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes barDance { from { height: 5px; } to { height: 20px; } }
+
+  /* ===== افکت کلیک ===== */
+  .postcard.clicked { animation: cardBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes cardBounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.03) rotate(0.6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* ============================================ */
+  /* ===== بخش جعبه آرزوها ===== */
+  /* ============================================ */
+  .wish-section {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 6, 14, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    animation: fadeIn 0.4s ease both;
+  }
+  .wish-section.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .wish-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .wish-header h2 {
+    font-family: 'Playfair Display', 'Vazirmatn', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(212, 175, 106, 0.5);
+    margin-bottom: 6px;
+  }
+  .wish-header p {
+    font-size: 0.82rem;
+    color: rgba(243, 224, 181, 0.75);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== جعبه ===== */
+  .wish-box {
+    position: relative;
+    width: min(88vw, 400px);
+    height: min(70vh, 420px);
+    background: linear-gradient(155deg, #fffdf8 0%, #fdf6e7 55%, #f9ecd6 100%);
+    border-radius: 18px;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.7),
+      0 10px 30px rgba(0, 0, 0, 0.35),
+      inset 0 0 60px rgba(212, 175, 106, 0.12);
+    border: 1px solid rgba(212, 175, 106, 0.5);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: boxIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes boxIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  /* حاشیه ظریف داخل جعبه */
+  .wish-box::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(212, 175, 106, 0.3);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* ===== نمایش پیام‌ها ===== */
+  .wish-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+  }
+  .wish-messages::-webkit-scrollbar {
+    width: 5px;
+  }
+  .wish-messages::-webkit-scrollbar-track {
+    background: rgba(212, 175, 106, 0.1);
+    border-radius: 10px;
+  }
+  .wish-messages::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 106, 0.5);
+    border-radius: 10px;
+  }
+
+  .wish-msg {
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid rgba(212, 175, 106, 0.35);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    position: relative;
+    animation: msgIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    text-align: right;
+    direction: rtl;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateX(20px) scale(0.95); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  .wish-msg .wish-name {
+    font-weight: 700;
+    color: var(--rose);
+    font-size: 0.82rem;
+    margin-bottom: 3px;
+  }
+  .wish-msg .wish-text {
+    color: var(--ink);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  .wish-msg::before {
+    content: '❝';
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    font-size: 1.2rem;
+    color: rgba(212, 175, 106, 0.5);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ===== پیام خالی ===== */
+  .wish-empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: rgba(74, 59, 47, 0.6);
+    font-size: 0.85rem;
+    text-align: center;
+    gap: 8px;
+  }
+  .wish-empty .icon {
+    font-size: 2.5rem;
+    opacity: 0.6;
+  }
+
+  /* ===== شمارنده و دکمه‌ها ===== */
+  .wish-footer {
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .wish-count {
+    font-size: 0.78rem;
+    color: var(--gold-deep);
+    background: rgba(212, 175, 106, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 106, 0.35);
+  }
+  .wish-add-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(145deg, #c96b7a, #a34a5a);
+    color: #fff;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(201, 107, 122, 0.4);
+    transition: all 0.25s ease;
+  }
+  .wish-add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 107, 122, 0.55);
+  }
+  .wish-add-btn:active { transform: translateY(0); }
+
+  /* ===== دکمه بستن ===== */
+  .wish-close {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(243, 224, 181, 0.4);
+    background: rgba(40, 26, 48, 0.85);
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 110;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .wish-close:hover {
+    background: rgba(201, 107, 122, 0.85);
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  /* ===== مودال ثبت آرزو ===== */
+  .wish-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 6, 14, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 120;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease both;
+  }
+  .wish-modal.open { display: flex; }
+
+  .wish-form {
+    width: min(90vw, 380px);
+    background: linear-gradient(155deg, #fffdf8, #fdf6e7);
+    border-radius: 18px;
+    padding: 28px 26px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    border: 1px solid rgba(212, 175, 106, 0.5);
+    position: relative;
+    animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .wish-form h3 {
+    font-family: 'Playfair Display', 'Vazirmatn', serif;
+    color: var(--rose);
+    font-size: 1.25rem;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .wish-form .sub {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gold-deep);
+    margin-bottom: 18px;
+  }
+  .wish-form label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ink);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .wish-form input,
+  .wish-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(212, 175, 106, 0.4);
+    border-radius: 10px;
+    background: rgba(255, 253, 248, 0.8);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-bottom: 14px;
+    transition: all 0.2s ease;
+    resize: none;
+  }
+  .wish-form input:focus,
+  .wish-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.15);
+  }
+  .wish-form textarea { min-height: 80px; }
+  .wish-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .wish-form-actions button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 10px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+    font-weight: 600;
+  }
+  .btn-cancel {
+    background: rgba(212, 175, 106, 0.15);
+    color: var(--ink);
+  }
+  .btn-cancel:hover { background: rgba(212, 175, 106, 0.28); }
+  .btn-submit {
+    background: linear-gradient(145deg, #c96b7a, #a34a5a);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(201, 107, 122, 0.4);
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 107, 122, 0.55);
+  }
+
+  /* ===== پیام کوتاه ===== */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: linear-gradient(145deg, #c96b7a, #a34a5a);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 25px;
+    font-size: 0.82rem;
+    font-family: 'Vazirmatn', sans-serif;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 200;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    .postcard { padding: 40px 22px 32px; }
+    h1 { font-size: 1.5rem; }
+    .photo-wrap { width: 140px; height: 140px; }
+    .wish-header h2 { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- درخشش پس‌زمینه -->
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="stars" id="stars"></div>
+
+  <!-- کاغذهای رنگی -->
+  <div class="confetti-container" id="confettiBox"></div>
+
+  <!-- کارت پستال -->
+  <div class="postcard" id="postcard">
+
+    <!-- ریسه پرچم -->
+    <div class="bunting">
+      <span class="flag" style="--c:#c96b7a"></span>
+      <span class="flag" style="--c:#d4af6a"></span>
+      <span class="flag" style="--c:#b98a3f"></span>
+      <span class="flag" style="--c:#c96b7a"></span>
+      <span class="flag" style="--c:#d4af6a"></span>
+      <span class="flag" style="--c:#b98a3f"></span>
+      <span class="flag" style="--c:#c96b7a"></span>
+      <span class="flag" style="--c:#d4af6a"></span>
+    </div>
+
+    <!-- تزئینات گوشه -->
+    <div class="flourish tl">✦</div>
+    <div class="flourish tr">✦</div>
+    <div class="flourish bl">✧</div>
+    <div class="flourish br">✧</div>
+
+    <!-- قاب عکس -->
+    <div class="photo-wrap">
+      <div class="crown">👑</div>
+      <div class="photo-halo"></div>
+      <div class="photo-ring"></div>
+      <img src="AAA.png" alt="">
+      <div class="cake-wrap">
+        <div class="flame"></div>
+        <div class="candle"></div>
+        <div class="cake"></div>
+      </div>
+    </div>
+
+    <div class="eyebrow">HAPPY BIRTHDAY</div>
+    <h1>تولدت مبارک مادر عزیزم</h1>
+
+    <div class="divider">
+      <span class="line"></span>
+      <span class="gem">❖</span>
+      <span class="line"></span>
+    </div>
+
+    <p class="quote">
+      <span class="qmark open">”</span>
+      مادر، تو تنها کسی هستی که وقتی دنیا بهم می‌خنده،
+      هنوزم برام <strong>قشنگ‌ترین آدم دنیایی!</strong>
+      <span class="qmark close">“</span>
+    </p>
+
+    <div class="signature">با تمام عشق · برای تو <span class="heart">♥</span></div>
+  </div>
+
+  <!-- دکمه موسیقی -->
+  <button class="music-btn" id="musicBtn" title="پخش موسیقی">
+    <span id="musicIcon">🎵</span>
+  </button>
+  <div class="music-bars" id="musicBars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- دکمه بازکردن جعبه آرزوها -->
+  <button class="music-btn" id="openWishBtn" title="جعبه آرزوها"
+    style="left: auto; right: 22px; bottom: 22px; animation-delay: 2.9s;">
+    <span>🎁</span>
+  </button>
+
+  <!-- ============================================ -->
+  <!-- بخش جعبه آرزوها -->
+  <!-- ============================================ -->
+  <div class="wish-section" id="wishSection">
+    <button class="wish-close" id="closeWishBtn" title="بستن">✕</button>
+
+    <div class="wish-header">
+      <h2>جعبه آرزوها</h2>
+      <p>آرزوهای خود را برای مادر بنویسید و در جعبه بیندازید</p>
+    </div>
+
+    <div class="wish-box">
+      <div class="wish-messages" id="wishMessages">
+        <!-- پیام‌ها اینجا نمایش داده می‌شوند -->
+      </div>
+      <div class="wish-footer">
+        <span class="wish-count" id="wishCount">0 آرزو</span>
+        <button class="wish-add-btn" id="addWishBtn">✨ آرزو کن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال ثبت آرزو -->
+  <div class="wish-modal" id="wishModal">
+    <div class="wish-form">
+      <h3>آرزوی خود را بنویسید</h3>
+      <p class="sub">آرزوی شما در جعبه ثبت می‌شود</p>
+      <label for="wishName">نام شما</label>
+      <input type="text" id="wishName" placeholder="مثلاً: مریم" maxlength="20">
+      <label for="wishText">آرزوی شما برای مادر</label>
+      <textarea id="wishText" placeholder="مثلاً: همیشه سلامت و شاد باشی..." maxlength="200"></textarea>
+      <div class="wish-form-actions">
+        <button class="btn-cancel" id="cancelWishBtn">انصراف</button>
+        <button class="btn-submit" id="submitWishBtn">ثبت آرزو</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  /* ===== ستاره‌های ریز ===== */
+  const starsBox = document.getElementById('stars');
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random() * 2;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 3.5) + 's';
+    s.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    starsBox.appendChild(s);
+  }
+
+  /* ===== کاغذهای رنگی ===== */
+  const box = document.getElementById('confettiBox');
+  const palette = [
+    '#d4af6a', '#f3e0b5', '#b98a3f', '#c96b7a',
+    '#e8c87a', '#f7ecd4', '#a87e3c', '#d98a97'
+  ];
+  const shapes = ['rect', 'ribbon', 'oval', 'diamond'];
+
+  function createConfettiPiece(fromLeft, delay) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    let leftPos = fromLeft ? Math.random() * 16 : 84 + Math.random() * 16;
+    el.style.left = leftPos + '%';
+    const size = 5 + Math.random() * 7;
+    el.style.background = color;
+    if (shape === 'oval') {
+      el.style.width = size + 'px';
+      el.style.height = (size * 0.6) + 'px';
+      el.classList.add('oval');
+    } else if (shape === 'ribbon') {
+      el.style.width = (size * 0.4) + 'px';
+      el.style.height = (size * 2) + 'px';
+      el.classList.add('ribbon');
+    } else if (shape === 'diamond') {
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.transform = 'rotate(45deg)';
+    } else {
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+    }
+    const duration = 3.8 + Math.random() * 3;
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = delay + 's';
+    box.appendChild(el);
+    setTimeout(() => el.remove(), (duration + delay + 0.6) * 1000);
+  }
+
+  function burstConfetti(count) {
+    for (let i = 0; i < count; i++) {
+      createConfettiPiece(Math.random() < 0.5, Math.random() * 1.2);
+    }
+  }
+  burstConfetti(45);
+  setInterval(() => {
+    for (let i = 0; i < 4; i++) {
+      createConfettiPiece(Math.random() < 0.5, Math.random() * 0.5);
+    }
+  }, 1600);
+
+  /* ===== ذرات درخشان ===== */
+  function createSparkle() {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.bottom = (Math.random() * 20) + '%';
+    const dur = 2.5 + Math.random() * 2;
+    s.style.animationDuration = dur + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), dur * 1000);
+  }
+  setInterval(createSparkle, 260);
+
+  /* ===== باران قلب ===== */
+  function createHeartRain() {
+    const h = document.createElement('div');
+    h.className = 'heart-rain';
+    const hearts = ['♥', '❤', '💗', '💖', '💕'];
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = (Math.random() * 100) + '%';
+    h.style.fontSize = (14 + Math.random() * 12) + 'px';
+    const dur = 3.5 + Math.random() * 2.5;
+    h.style.animationDuration = dur + 's';
+    h.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), (dur + 0.8) * 1000);
+  }
+  setInterval(createHeartRain, 700);
+
+  /* ===== پروانه‌ها ===== */
+  const butterflies = ['🦋', '🦋', '🧚', '🌺'];
+  function createButterfly() {
+    const b = document.createElement('div');
+    b.className = 'butterfly';
+    b.textContent = butterflies[Math.floor(Math.random() * butterflies.length)];
+    b.style.left = (10 + Math.random() * 80) + '%';
+    b.style.bottom = '10%';
+    const dur = 6 + Math.random() * 4;
+    b.style.animationDuration = dur + 's';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), dur * 1000);
+  }
+  setInterval(createButterfly, 2400);
+  setTimeout(createButterfly, 800);
+  setTimeout(createButterfly, 1600);
+
+  /* ===== فانوس‌ها ===== */
+  function createLantern() {
+    const l = document.createElement('div');
+    l.className = 'lantern';
+    l.style.left = (8 + Math.random() * 84) + '%';
+    const dur = 7 + Math.random() * 4;
+    l.style.animationDuration = dur + 's';
+    document.body.appendChild(l);
+    setTimeout(() => l.remove(), dur * 1000);
+  }
+  setInterval(createLantern, 2600);
+  setTimeout(createLantern, 500);
+
+  /* ===== موسیقی ===== */
+  const musicBtn = document.getElementById('musicBtn');
+  const musicIcon = document.getElementById('musicIcon');
+  const musicBars = document.getElementById('musicBars');
+  let audioCtx = null;
+  let isPlaying = false;
+  let schedulerTimer = null;
+  let nextNoteTime = 0;
+  let noteIndex = 0;
+
+  const melody = [
+    523.25, 523.25, 587.33, 523.25, 698.46, 659.25,
+    523.25, 523.25, 587.33, 523.25, 783.99, 698.46,
+    523.25, 523.25, 1046.50, 880.00, 698.46, 659.25, 587.33,
+    932.33, 932.33, 880.00, 698.46, 783.99, 698.46
+  ];
+  const noteDurations = melody.map((_, i) => (i % 3 === 2 ? 0.55 : 0.38));
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function playNote(freq, time, duration) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(0.18, time + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time + duration + 0.05);
+  }
+  function scheduleNotes() {
+    while (nextNoteTime < audioCtx.currentTime + 0.15) {
+      playNote(melody[noteIndex], nextNoteTime, noteDurations[noteIndex]);
+      nextNoteTime += noteDurations[noteIndex];
+      noteIndex = (noteIndex + 1) % melody.length;
+    }
+  }
+  function startMusic() {
+    initAudio();
+    isPlaying = true;
+    noteIndex = 0;
+    nextNoteTime = audioCtx.currentTime + 0.05;
+    schedulerTimer = setInterval(scheduleNotes, 60);
+    musicIcon.textContent = '⏸';
+    musicBtn.classList.add('playing');
+    musicBars.classList.add('active');
+  }
+  function stopMusic() {
+    isPlaying = false;
+    clearInterval(schedulerTimer);
+    schedulerTimer = null;
+    musicIcon.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+    musicBars.classList.remove('active');
+  }
+  musicBtn.addEventListener('click', () => {
+    if (isPlaying) stopMusic(); else startMusic();
+  });
+
+  /* ===== کلیک روی کارت ===== */
+  const postcard = document.getElementById('postcard');
+  function burstFromCard() {
+    for (let i = 0; i < 18; i++) {
+      createConfettiPiece(Math.random() < 0.5, Math.random() * 0.3);
+    }
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createSparkle, i * 40);
+    }
+  }
+  postcard.addEventListener('click', () => {
+    postcard.classList.remove('clicked');
+    void postcard.offsetWidth;
+    postcard.classList.add('clicked');
+    burstFromCard();
+    if (!isPlaying) startMusic();
+  });
+
+  /* ============================================ */
+  /* ===== جعبه آرزوها ===== */
+  /* ============================================ */
+
+  const wishSection = document.getElementById('wishSection');
+  const openWishBtn = document.getElementById('openWishBtn');
+  const closeWishBtn = document.getElementById('closeWishBtn');
+  const wishMessages = document.getElementById('wishMessages');
+  const wishCountEl = document.getElementById('wishCount');
+  const addWishBtn = document.getElementById('addWishBtn');
+  const wishModal = document.getElementById('wishModal');
+  const wishName = document.getElementById('wishName');
+  const wishText = document.getElementById('wishText');
+  const cancelWishBtn = document.getElementById('cancelWishBtn');
+  const submitWishBtn = document.getElementById('submitWishBtn');
+  const toast = document.getElementById('toast');
+
+  // ---- ذخیره آرزوها در localStorage (بدون نمونه اولیه) ----
+  const STORAGE_KEY = 'birthdayBoxWishes';
+  function loadWishes() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return []; // بدون آرزوی نمونه
+  }
+  function saveWishes(wishes) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch (e) {}
+  }
+
+  let wishes = loadWishes();
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ---- نمایش پیام‌ها ----
+  function renderWishes() {
+    wishMessages.innerHTML = '';
+
+    if (wishes.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'wish-empty';
+      empty.innerHTML = `
+        <div class="icon">🎁</div>
+        <div>هنوز آرزویی در جعبه نیست</div>
+        <div style="font-size:0.75rem; opacity:0.7;">اولین نفر باش که آرزو می‌کند!</div>
+      `;
+      wishMessages.appendChild(empty);
+      wishCountEl.textContent = '0 آرزو';
+      return;
+    }
+
+    // نمایش پیام‌ها به ترتیب (جدیدترین بالا)
+    const sorted = [...wishes].reverse();
+    sorted.forEach((wish, idx) => {
+      const msg = document.createElement('div');
+      msg.className = 'wish-msg';
+      msg.style.animationDelay = (idx * 0.05) + 's';
+      msg.innerHTML = `
+        <div class="wish-name">${escapeHtml(wish.name)}</div>
+        <div class="wish-text">${escapeHtml(wish.text)}</div>
+      `;
+      wishMessages.appendChild(msg);
+    });
+
+    wishCountEl.textContent = `${wishes.length} آرزو`;
+  }
+
+  // ---- باز و بسته کردن جعبه ----
+  function openWishSection() {
+    wishSection.classList.add('open');
+    renderWishes();
+  }
+  function closeWishSection() {
+    wishSection.classList.remove('open');
+  }
+
+  openWishBtn.addEventListener('click', openWishSection);
+  closeWishBtn.addEventListener('click', closeWishSection);
+
+  // ---- مودال ثبت آرزو ----
+  function openWishModal() {
+    wishModal.classList.add('open');
+    wishName.value = '';
+    wishText.value = '';
+    setTimeout(() => wishName.focus(), 100);
+  }
+  function closeWishModal() {
+    wishModal.classList.remove('open');
+  }
+
+  addWishBtn.addEventListener('click', openWishModal);
+  cancelWishBtn.addEventListener('click', closeWishModal);
+
+  submitWishBtn.addEventListener('click', () => {
+    const name = wishName.value.trim();
+    const text = wishText.value.trim();
+    if (!name || !text) {
+      showToast('لطفاً نام و آرزو را وارد کنید');
+      return;
+    }
+    wishes.push({ name, text });
+    saveWishes(wishes);
+    closeWishModal();
+    renderWishes();
+    showToast('آرزوی شما در جعبه ثبت شد ✨');
+    // افکت جشن
+    burstConfetti(15);
+    for (let i = 0; i < 8; i++) setTimeout(createSparkle, i * 50);
+  });
+
+  // بستن مودال با کلیک بیرون
+  wishModal.addEventListener('click', (e) => {
+    if (e.target === wishModal) closeWishModal();
+  });
+
+  // ---- پیام کوتاه ----
+  let toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  // ---- بستن با Escape ----
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (wishModal.classList.contains('open')) closeWishModal();
+      else if (wishSection.classList.contains('open')) closeWishSection();
+    }
+  });
+</script>
+
+</body>
+</html>
